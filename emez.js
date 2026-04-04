@@ -63,6 +63,7 @@ const title = document.querySelector("#title");
 const author = document.querySelector("#author");
 const pages = document.querySelector("#pages");
 const read = document.querySelector("#read");
+const confirmButton = document.querySelector("#confirm");
 
 function submitForm() {
     addBookToLibrary(title.value, author.value, pages.value, read.value);
@@ -70,4 +71,6 @@ function submitForm() {
     updateLibrary();
 };
 
-//updateLibrary adds everything again, when it shuld rewrite or better yet, only add newbook, dont touch existing book cards hmmmm
+confirmButton.addEventListener("click", submitForm);
+
+//next: add button to remove card+book
