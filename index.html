@@ -11,8 +11,28 @@
 
 <body>
     <h1>Mah berks</h1>
+    <button type="button">Add book</button>
 
+    <button command="show-modal" commandfor="my-dialog">Open dialog</button>
 
+    <form>
+        <div class="grid">
+            <label for="title">Title: </label><input type="text" id="title" name="title">
+            <label for="author">Author: </label><input type="text" id="author" name="author">
+            <label for="pages">How long? </label><input type="number" id="pages" name="pages">
+            <label for="read">Read or not? </label>
+
+            <select name="read" id="read">
+                <option value="">--Please choose an option--</option>
+                <option value="read">read</option>
+                <option value="not read yet">not read yet</option>
+            </select>
+        </div>
+    </form>
+    <dialog id="my-dialog">
+
+        <button commandfor="my-dialog" command="close">Close</button>
+    </dialog>
 
 </body>
 

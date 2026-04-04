@@ -16,3 +16,18 @@
     -webkit-box-shadow: 5px 6px 6px 0px rgba(0, 0, 0, 0.157);
     box-shadow: 5px 6px 6px 0px rgba(0, 0, 0, 0.157);
 }
+
+h1+button {
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.grid {
+    padding: 0 10px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 15px;
+    row-gap: 0.5em;
+}
