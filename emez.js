@@ -20,7 +20,6 @@ function Book(title, author, pages, read) {
 };
 
 function addBookToLibrary(title, author, pages, read) {
-    // take params, create a book then store it in the array
     let newBook = new Book(title, author, pages, read);
     myLibrary.push(newBook);
 };
@@ -38,6 +37,11 @@ function updateLibrary() {
         let par = document.createElement("p");
         par.textContent = book.info();
         card.appendChild(par);
+        let deleteButton = document.createElement("button");
+        card.appendChild(deleteButton);
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.idnr = book.id;
+        deleteButton.addEventListener("click", removeBook);
     })
 };
 
@@ -48,16 +52,6 @@ addBookToLibrary("Amaz, a novel", "Bastya", 99, "not read yet");
 console.log(myLibrary);
 
 updateLibrary();
-
-// create function to (loop through array of books and) display each book on the pageeeeeeeeeee
-
-
-/* const card = document.querySelector(".card"); */
-
-
-
-//write function that fetches the input values from the form, and passes them to the addBookToLibrary function upon submitting, creating a new book.
-//returnValue? looks like this is only either "submitted" or "cancelled" upon closing dialog.
 
 const title = document.querySelector("#title");
 const author = document.querySelector("#author");
@@ -73,4 +67,15 @@ function submitForm() {
 
 confirmButton.addEventListener("click", submitForm);
 
-//next: add button to remove card+book
+function removeBook(event) {
+    const button = event.target;
+    const removableID = button.dataset.idnr;
+    console.log(removableID);
+    let removableBookIndex = myLibrary.findIndex((book) => book.id == removableID);
+    console.log(removableBookIndex);
+    myLibrary.splice(removableBookIndex, 1);
+    console.log(myLibrary);
+    updateLibrary();
+};
+
+
