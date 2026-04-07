@@ -21,17 +21,17 @@ Book.prototype.info = function () {
     return `${this.title} by ${this.author}, ${this.pages} pages long, ${this.read}.`;
 };
 
-Book.prototype.toggleRead = function () {
-    /* Add a button on each book’s display to change its read status.
-    To facilitate this you will want to create Book prototype function that toggles a book instance’s read status. */
+Book.prototype.toggleRead = function (event) {
     if (this.read === "read") {
         this.read = "not read yet"
     }
     else this.read = "read";
-    //why is this triggering at page load??? who tf asked you??
-    console.log(this);
-    console.log(myLibrary);
-    // And update the library too I guesss
+    //so this way the info shown on the card is updated, yay, but isn't there a better wayyyy?????
+    /* let par = document.querySelector(`p[data-idnr="${this.id}"]`);
+    console.log(par);
+    par.textContent = this.info(); */
+    event.target.previousElementSibling.textContent = this.info();
+    //or we can go with the previoussibling approach.. still isnt there a better way???
 };
 
 function addBookToLibrary(title, author, pages, read) {
@@ -51,17 +51,19 @@ function updateLibrary() {
         card.classList.add("card", "shadow");
         let par = document.createElement("p");
         par.textContent = book.info();
+        par.dataset.idnr = book.id;
         card.appendChild(par);
-        let deleteButton = document.createElement("button");
-        card.appendChild(deleteButton);
-        deleteButton.textContent = "Delete";
-        deleteButton.dataset.idnr = book.id;
-        deleteButton.addEventListener("click", removeBook);
+
         let toggleButton = document.createElement("button");
         card.appendChild(toggleButton);
         toggleButton.textContent = "Toggle read status";
         toggleButton.addEventListener("click", book.toggleRead.bind(book));
 
+        let deleteButton = document.createElement("button");
+        card.appendChild(deleteButton);
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.idnr = book.id;
+        deleteButton.addEventListener("click", removeBook);
         //nmkayy esmost updatelje a szövegettt
     })
 };
