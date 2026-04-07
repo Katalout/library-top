@@ -13,10 +13,25 @@ function Book(title, author, pages, read) {
     this.pages = pages;
     this.read = read;
     //the info function could go into prototypeee
-    this.info = function () {
-        return `${this.title} by ${this.author}, ${this.pages} pages long, ${this.read}.`;
-    };
+
     this.id = crypto.randomUUID();
+};
+
+Book.prototype.info = function () {
+    return `${this.title} by ${this.author}, ${this.pages} pages long, ${this.read}.`;
+};
+
+Book.prototype.toggleRead = function () {
+    /* Add a button on each book’s display to change its read status.
+    To facilitate this you will want to create Book prototype function that toggles a book instance’s read status. */
+    if (this.read === "read") {
+        this.read = "not read yet"
+    }
+    else this.read = "read";
+    //why is this triggering at page load??? who tf asked you??
+    console.log(this);
+    console.log(myLibrary);
+    // And update the library too I guesss
 };
 
 function addBookToLibrary(title, author, pages, read) {
@@ -42,7 +57,17 @@ function updateLibrary() {
         deleteButton.textContent = "Delete";
         deleteButton.dataset.idnr = book.id;
         deleteButton.addEventListener("click", removeBook);
+        let toggleButton = document.createElement("button");
+        card.appendChild(toggleButton);
+        toggleButton.textContent = "Toggle read status";
+        toggleButton.addEventListener("click", book.toggleRead.bind(book));
+
+        //nmkayy esmost updatelje a szövegettt
     })
+};
+
+function updatePar(par) {
+    par.textContent = this.info();
 };
 
 addBookToLibrary("The Hobbit", "J.R.R.Tolkien", 295, "read");
@@ -77,5 +102,7 @@ function removeBook(event) {
     console.log(myLibrary);
     updateLibrary();
 };
+
+
 
 
