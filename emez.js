@@ -4,35 +4,22 @@ const myLibrary = [];
 const body = document.querySelector("body");
 const main = document.querySelector("main");
 
-function Book(title, author, pages, read) {
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+class Book {
+    constructor(title, author, pages, read) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.id = crypto.randomUUID();
     }
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    //the info function could go into prototypeee
-
-    this.id = crypto.randomUUID();
-};
-
-Book.prototype.info = function () {
-    return `${this.title} by ${this.author}, ${this.pages} pages long, ${this.read}.`;
-};
-
-Book.prototype.toggleRead = function (event) {
-    if (this.read === "read") {
-        this.read = "not read yet"
+    info() {
+        return `${this.title} by ${this.author}, ${this.pages} pages long, ${this.read}.`;
     }
-    else this.read = "read";
-    //so this way the info shown on the card is updated, yay, but isn't there a better wayyyy?????
-    /* let par = document.querySelector(`p[data-idnr="${this.id}"]`);
-    console.log(par);
-    par.textContent = this.info(); */
-    event.target.previousElementSibling.textContent = this.info();
-    //or we can go with the previoussibling approach.. still isnt there a better way???
-};
+    toggleRead(event) {
+        this.read = (this.read === "read") ? "not read yet" : "read";
+        event.target.previousElementSibling.textContent = this.info();
+    };
+}
 
 function addBookToLibrary(title, author, pages, read) {
     let newBook = new Book(title, author, pages, read);
@@ -40,7 +27,6 @@ function addBookToLibrary(title, author, pages, read) {
 };
 
 function updateLibrary() {
-    //well with this i reset and recreate cards upon submit, probably not the best performance solution but hey i don't have to consider this yettttt    
     main.innerHTML = "";
     myLibrary.forEach((book) => {
         let h2 = document.createElement("h2");
@@ -68,10 +54,6 @@ function updateLibrary() {
     })
 };
 
-function updatePar(par) {
-    par.textContent = this.info();
-};
-
 addBookToLibrary("The Hobbit", "J.R.R.Tolkien", 295, "read");
 addBookToLibrary("Emez, the book", "Nennye", 100, "not read yet");
 addBookToLibrary("Amaz, a novel", "Bastya", 99, "not read yet");
@@ -92,7 +74,10 @@ function submitForm() {
     updateLibrary();
 };
 
-confirmButton.addEventListener("click", submitForm);
+confirmButton.addEventListener("click", () => {
+    submitForm();
+    document.querySelector("dialog").close()
+});
 
 function removeBook(event) {
     const button = event.target;
