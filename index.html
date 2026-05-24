@@ -15,9 +15,9 @@
     <button type="button" command="show-modal" commandfor="my-dialog">Add book</button>
 
     <dialog id="my-dialog">
-        <form>
+        <form id="addbook" method="dialog">
             <div class="grid">
-                <label for="title">Title: </label><input type="text" id="title" name="title">
+                <label for="title">Title: </label><input type="text" id="title" name="title" required minlength="3">
                 <label for="author">Author: </label><input type="text" id="author" name="author">
                 <label for="pages">How long? </label><input type="number" id="pages" name="pages">
                 <label for="read">Read or not? </label>
@@ -28,8 +28,8 @@
                     <option value="not read yet">not read yet</option>
                 </select>
             </div>
-            <button value="cancel" formmethod="dialog">Cancel</button>
-            <button value="submit" type="button" id="confirm">Submit</button>
+            <button formnovalidate method="dialog" value="cancel">Cancel</button>
+            <button value="submit" id="confirm" form="addbook">Submit</button>
         </form>
 
 

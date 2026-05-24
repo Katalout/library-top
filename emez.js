@@ -67,6 +67,7 @@ const author = document.querySelector("#author");
 const pages = document.querySelector("#pages");
 const read = document.querySelector("#read");
 const confirmButton = document.querySelector("#confirm");
+const form = document.querySelector("form");
 
 function submitForm() {
     addBookToLibrary(title.value, author.value, pages.value, read.value);
@@ -75,8 +76,10 @@ function submitForm() {
 };
 
 confirmButton.addEventListener("click", () => {
-    submitForm();
-    document.querySelector("dialog").close()
+    if (form.checkValidity()) {
+        submitForm();
+        document.querySelector("dialog").close()
+    }
 });
 
 function removeBook(event) {
@@ -90,6 +93,18 @@ function removeBook(event) {
     updateLibrary();
 };
 
+title.addEventListener("input", (event) => {
+    console.log("vmi törtenik");
+    title.setCustomValidity("");
+    if (title.validity.valueMissing) {
+        console.log("missingggg");
+        title.setCustomValidity("Gimme a title bih");
+    } else if (title.validity.tooShort) { title.setCustomValidity("3 chars or moreeee biih"); } else {
+        title.setCustomValidity("");
+    }
+});
+
+console.log(title.willValidate);
 
 
 
